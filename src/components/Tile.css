@@ -1,0 +1,235 @@
+.tile {
+  border-radius: 10px;
+  height: 150px;
+  width: 150px;
+  cursor: pointer;
+  background-color: transparent;
+  perspective: 1000px;
+  user-select: none;
+}
+
+.tile-inner {
+  border-radius: 10px;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+}
+
+.tile-front::after {
+  content: '';
+  border-radius: 10px;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(315deg, #9F711B, #D6D653);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.tile-front:hover::after {
+  opacity: 1;
+}
+
+.tile-front,
+.tile-back {
+  border-radius: 10px;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tile-front {
+  /*
+  * Created with https://www.css-gradient.com
+  * Gradient link: https://www.css-gradient.com/?c1=9f711b&c2=d6d653&gt=l&gd=dtl
+  */
+  background: #9F711B;
+  background: linear-gradient(135deg, #9F711B, #D6D653);
+}
+
+.tile-back {
+  /*
+  * Created with https://www.css-gradient.com
+  * Gradient link: https://www.css-gradient.com/?c1=9f711b&c2=d6d653&gt=l&gd=dbr
+  */
+  background: #9F711B;
+  background: linear-gradient(315deg, #9F711B, #D6D653);
+  transform: rotateY(180deg);
+}
+
+.tile-inner.flipped {
+  /*
+  * Created with https://www.css-gradient.com
+  * Gradient link: https://www.css-gradient.com/?c1=9f711b&c2=d6d653&gt=l&gd=dbr
+  */
+  transform: rotateY(180deg);
+  transition: transform 0.5s;
+}
+
+.tile-inner.win {
+  transform: rotateY(0deg);
+  transition-delay: calc(var(--flip-index) * 0.2s);
+}
+
+.tile-front.win {
+  /* From https://css.glass */
+  background: rgba(255, 255, 255, 0.33);
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/*
+* DEFAULT ROTATION ANIMATIONS
+* inspired by balatro
+*/
+.rotate-0 {
+  animation-name: rotate-0;
+}
+
+.rotate-1 {
+  animation-name: rotate-1;
+}
+
+.rotate-0,
+.rotate-1 {
+  animation-duration: 6s;
+  animation-fill-mode: forwards;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* clockwise, start top right */
+@keyframes rotate-0 {
+  0% {
+    transform: rotate3d(1, 0, 0, 10deg);
+  }
+
+  20% {
+    transform: rotate3d(1, 1, 0, 10deg);
+  }
+
+  40% {
+    transform: rotate3d(1, -1, 0, 10deg);
+  }
+
+  60% {
+    transform: rotate3d(-1, -1, 0, 10deg);
+  }
+
+  80% {
+    transform: rotate3d(-1, 1, 0, 10deg);
+  }
+
+  100% {
+    transform: rotate3d(1, 0, 0, 10deg);
+  }
+}
+
+@keyframes rotate-1 {
+  0% {
+    transform: rotate3d(1, -1, 0, 10deg);
+  }
+
+  20% {
+    transform: rotate3d(-1, -1, 0, 10deg);
+  }
+
+  40% {
+    transform: rotate3d(-1, 1, 0, 10deg);
+  }
+
+  60% {
+    transform: rotate3d(1, 0, 0, 10deg);
+  }
+
+  80% {
+    transform: rotate3d(1, 1, 0, 10deg);
+  }
+
+  100% {
+    transform: rotate3d(1, -1, 0, 10deg);
+  }
+}
+
+.div1 {
+  grid-area: 1 / 1 / 2 / 2;
+}
+
+.div2 {
+  grid-area: 1 / 2 / 2 / 3;
+}
+
+.div3 {
+  grid-area: 1 / 3 / 2 / 4;
+}
+
+.div4 {
+  grid-area: 1 / 4 / 2 / 5;
+}
+
+.div5 {
+  grid-area: 2 / 1 / 3 / 2;
+}
+
+.div6 {
+  grid-area: 2 / 2 / 3 / 3;
+}
+
+.div7 {
+  grid-area: 2 / 3 / 3 / 4;
+}
+
+.div8 {
+  grid-area: 2 / 4 / 3 / 5;
+}
+
+.div9 {
+  grid-area: 3 / 1 / 4 / 2;
+}
+
+.div10 {
+  grid-area: 3 / 2 / 4 / 3;
+}
+
+.div11 {
+  grid-area: 3 / 3 / 4 / 4;
+}
+
+.div12 {
+  grid-area: 3 / 4 / 4 / 5;
+}
+
+.div13 {
+  grid-area: 4 / 1 / 5 / 2;
+}
+
+.div14 {
+  grid-area: 4 / 2 / 5 / 3;
+}
+
+.div15 {
+  grid-area: 4 / 3 / 5 / 4;
+}
+
+.div16 {
+  grid-area: 4 / 4 / 5 / 5;
+}
+
+
+@media (max-width: 900px) {
+  .tile {
+    height: 80px;
+    width: 80px;
+  }
+}

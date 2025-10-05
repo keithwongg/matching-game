@@ -1,0 +1,74 @@
+* {
+  touch-action: manipulation;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 150px;
+}
+
+.title {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  height: 100px;
+}
+
+.spriteContainer {
+  height: 25px;
+  width: 25px;
+}
+
+.dash {
+  height: 32px;
+  width: 40px;
+
+  background: url('./assets/dash.png') 0 0 no-repeat;
+
+  animation-name: dash;
+  animation-duration: 0.8s;
+  animation-timing-function: steps(12);
+  animation-iteration-count: infinite;
+}
+
+@keyframes dash {
+  100% {
+    background-position: -480px;
+    background-position-y: 0px;
+  }
+}
+
+.score-header {
+  height: 40px;
+}
+
+.score-header>h2 {
+  margin: 0px;
+}
+
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  grid-column-gap: 12px;
+  grid-row-gap: 12px;
+}
+
+.hide {
+  display: none
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 32px;
+    margin: 0px;
+  }
+
+}
